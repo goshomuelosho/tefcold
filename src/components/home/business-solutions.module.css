@@ -1,0 +1,227 @@
+.showroom {
+  --gutter: clamp(24px, 5vw, 112px);
+  --paper: #fffaf1;
+  --serif: Georgia, "Times New Roman", serif;
+  position: relative;
+  isolation: isolate;
+  height: 100svh;
+  min-height: 540px;
+  background: #100c09;
+  color: var(--paper);
+}
+
+.stage, .scene, .photo {
+  position: absolute;
+  inset: 0;
+}
+
+.stage { touch-action: pan-y pinch-zoom; }
+.scene { background: #100c09; }
+.scene[data-incoming=true] { opacity: 0; }
+.photo { container-type: size; overflow: clip; }
+
+/* Render the photo and its markers in the same cover-sized coordinate plane.
+   Bias cropping toward the left aisle to retain the rightmost appliances. */
+.frame {
+  position: absolute;
+  width: max(100cqw, calc(100cqh * 1672 / 941));
+  aspect-ratio: 1672 / 941;
+  left: 90%;
+  top: 50%;
+  translate: -90% -50%;
+}
+.frame img { object-fit: cover; }
+.frame::after {
+  content: "";
+  position: absolute;
+  width: 100cqw;
+  height: 100cqh;
+  left: 90%;
+  top: 50%;
+  translate: -90% -50%;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #090605c4, #09060575 30%, transparent 65%),
+    linear-gradient(0deg, #090605de, transparent 34%);
+}
+
+.copy {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 55%;
+  pointer-events: none;
+  text-shadow: 0 2px 16px #0e08056e;
+}
+.copy p:first-child {
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  font-size: clamp(.72rem, .85vw, 1rem);
+  font-weight: 700;
+}
+.copy h2 {
+  margin: .24em 0 .28em;
+  font: 400 min(5.65vw, 10svh, 8rem)/1.07 var(--serif);
+  letter-spacing: -.042em;
+}
+.copy p:last-child {
+  max-width: min(29vw, 31rem);
+  font-size: clamp(1rem, 1.24vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.spot {
+  position: absolute;
+  z-index: 1;
+  translate: -50% -50%;
+}
+.plus {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 2.85vw, 56px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #140c0773;
+  box-shadow: inset 0 0 0 2px white, 0 1px 14px #0004;
+  color: white;
+}
+.plus svg { width: 62%; height: auto; stroke-width: 1.8; }
+.plus::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid white;
+  opacity: 0;
+}
+.tooltip {
+  position: absolute;
+  width: max-content;
+  max-width: min(17vw, 240px);
+  text-align: center;
+  bottom: calc(100% + 13px);
+  left: 50%;
+  translate: -50% 0;
+  color: #20170f;
+  background: var(--paper);
+  padding: .65em 1em;
+  border-radius: 5px;
+  font-size: .92rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (max-aspect-ratio: 7/5) {
+  .spot:first-of-type .tooltip { left: 0; translate: 0; }
+}
+.plus:focus-visible + .tooltip { opacity: 1; }
+@media (hover: hover) {
+  .plus:hover { color: #1b120b; background: white; }
+  .plus:hover + .tooltip { opacity: 1; }
+}
+
+.spot:has(.preview[open]) .tooltip { display: none; }
+.spot:has(.plus:is(:hover, :focus-visible)) { z-index: 2; }
+
+.preview {
+  position: fixed;
+  inset: clamp(130px, var(--anchor-y), 100dvh - 130px) auto auto var(--anchor-x);
+  translate: 0 -50%;
+  width: min(340px, 42vw);
+  margin: 0;
+  background: var(--paper);
+  color: #241a13;
+  border-radius: 10px;
+  box-shadow: 0 12px 48px #100a064a;
+}
+.preview[data-side=left] { translate: -100% -50%; }
+.preview::backdrop { background: #0906052b; }
+.preview > div { padding: 26px; }
+.preview h3 { font: 400 1.65rem/1.1 var(--serif); padding-right: 22px; }
+.preview p { margin-top: 12px; line-height: 1.55; font-size: .94rem; }
+.preview button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.selector {
+  position: absolute;
+  inset: auto var(--gutter) max(4.5svh, 28px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.track {
+  display: grid;
+  position: relative;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  min-width: 48rem;
+}
+.track::after, .line {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: #fff9;
+}
+.line { width: 20%; height: 3px; background: white; }
+.track button {
+  padding: 14px 0 19px;
+  font: 400 clamp(1.15rem, 1.65vw, 2.2rem)/1.2 var(--serif);
+  color: #fffc;
+}
+.track button:is([aria-pressed=true], :hover, :focus-visible) { color: white; }
+.track button:focus-visible { outline-offset: -5px; }
+.error { position: absolute; bottom: 16%; left: var(--gutter); }
+
+@keyframes pulse {
+  0% { opacity: .7; scale: 1; }
+  75%, 100% { opacity: 0; scale: 1.48; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .showroom[data-entered] .plus::before { animation: pulse 2.4s ease-out 2; }
+  .plus, .tooltip, .track button { transition: color .25s, background-color .25s, opacity .22s; }
+  .line { transition: transform .7s cubic-bezier(.76, 0, .24, 1); }
+}
+
+/* Limit portrait cropping so even the pastry counter at x=32% stays in view. */
+@media (max-aspect-ratio: 6/5), (max-width: 959px) {
+  .showroom {
+    --copy-space: clamp(220px, 28svh, 280px);
+    height: calc(var(--copy-space) + min(78vw, 68svh) + 90px);
+    min-height: 0;
+  }
+  .copy { top: 0; bottom: auto; right: var(--gutter); height: var(--copy-space); display: grid; align-content: center; }
+  .copy h2 { font-size: clamp(2.4rem, 12vw, 4.7rem); }
+  .copy p:first-child { font-size: .68rem; }
+  .copy p:last-child { max-width: 32rem; font-size: .96rem; }
+  .photo { top: var(--copy-space); bottom: 90px; }
+  .frame::after { background: linear-gradient(#100c09, transparent 18% 80%, #100c09); }
+  .selector { bottom: 24px; inset-inline: 0; padding-inline: var(--gutter); }
+  .track { min-width: 44rem; }
+  .tooltip { max-width: 16vw; font-size: .8rem; }
+}
+@media (max-width: 767px) {
+  .tooltip { display: none; }
+  .preview, .preview[data-side=left] {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    translate: none;
+    border-radius: 18px 18px 0 0;
+  }
+  .preview::backdrop { background: #09060588; }
+  .preview > div { padding: 30px 24px max(34px, env(safe-area-inset-bottom) + 18px); }
+  .preview h3 { padding-right: 32px; }
+  .preview button { top: 12px; right: 10px; }
+}

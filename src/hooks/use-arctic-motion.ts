@@ -135,7 +135,7 @@ function parallax(container: HTMLElement, select: gsap.utils.SelectorFunc) {
   };
 }
 
-export function useArcticMotion(root: RefObject<HTMLDivElement | null>) {
+export function useArcticMotion(root: RefObject<HTMLDivElement | null>, onReady: (ready: boolean) => void) {
   useGSAP(() => {
     const container = root.current;
     if (!container) return;
@@ -151,7 +151,10 @@ export function useArcticMotion(root: RefObject<HTMLDivElement | null>) {
 
       // Never hide an already visible page if hydration missed the CSS deadline.
       const shouldEnter = getComputedStyle(container).visibility === "hidden";
-      if (!shouldEnter) container.dataset.ready = "static";
+      if (!shouldEnter) {
+        container.dataset.ready = "static";
+        onReady(true);
+      }
 
       media.add(motion, () => {
         const intro = container.dataset.ready ? null : entrance(select);
@@ -160,6 +163,7 @@ export function useArcticMotion(root: RefObject<HTMLDivElement | null>) {
         if (intro) {
           const finish = () => {
             container.dataset.ready = "complete";
+            onReady(true);
             clearTimeout(watchdog);
           };
           container.dataset.ready = "entering";
@@ -170,6 +174,7 @@ export function useArcticMotion(root: RefObject<HTMLDivElement | null>) {
         return () => {
           clearTimeout(watchdog);
           container.dataset.ready = "complete";
+          if (!disposed) onReady(true);
           stopAtmosphere();
         };
       });
@@ -190,5 +195,5 @@ export function useArcticMotion(root: RefObject<HTMLDivElement | null>) {
       media.revert();
       delete container.dataset.ready;
     };
-  }, { scope: root, dependencies: [] });
+  }, { scope: root, dependencies: [onReady] });
 }

@@ -37,19 +37,14 @@ If procedural lighting and mist are preferred, no separate effect files are need
 | [ ] | Front, three-quarter and relevant interior/detail views for each catalogue SKU | 2000 × 2000 canvas, PNG or high-quality JPEG to WebP, consistent neutral background | `public/images/products/{sku}/{view}.webp` |
 | [ ] | Sunlit showroom with warm concrete, clear left wall and double-door stainless cabinet at right. Include model ID | 3200 × 1300 wide and 1440 × 1920 tall, TIFF/JPEG to AVIF | `public/images/backgrounds/showroom-{wide,tall}.avif` |
 | [ ] | Three black technical line drawings with consistent strokes and transparent backgrounds | SVG with scalable viewBox, no labels | `public/images/categories/{display-case,chest-freezer,upright-fridge}.svg` |
-| [ ] | Five commercial scenes, one per venue, with identifiable TEFCOLD units and no baked-in controls | 3200 × 1800 wide and 1440 × 1920 tall, JPEG/TIFF to AVIF | `public/images/backgrounds/{venue}-{wide,tall}.avif` |
-| [ ] | Annotated copy of each scene identifying visible products by SKU for hotspot placement | PNG or PDF matching the crop, or annotated Figma frames | `design-references/inspiration/{venue}-{crop}-hotspots.png` |
+| [x] | Five showroom scenes with category hotspots | 1672 × 941 PNG originals in the project root, WebP quality 88 | `public/images/environments/{venue}.webp` |
+| [ ] | Verified catalogue destinations for category previews | Category URLs or approved route mapping | Pending catalogue integration |
 
-For the supermarket, preserve the dark left aisle, copper lamps, timber,
-produce and lit cabinets receding from the right. Identify the two marked
-units on the approved board against the actual product list. Record hotspot
-positions for each crop as percentages from the top left. The other four
-venues need their own photography and mappings. Keep all headings, navigation,
-category labels, hotspot circles and buttons out of the image exports.
-
-Use venue names `supermarket`, `restaurant`, `bar`, `hotel` and `ice-cream-shop`.
-Include the category list and SKU mapping so photography can be matched to the
-catalogue. Reuse suitable product images across comparisons and hotspot summaries.
+The venue filenames are `supermarket`, `restaurant`, `bar`, `hotel` and `pastry`.
+[Environment data](./src/data/environments.ts) records category coordinates
+as percentages of the original image, measured from the top left. The scenes
+do not establish specific product models. Keep labels and controls separate
+from the photographs.
 
 ## Optional media
 

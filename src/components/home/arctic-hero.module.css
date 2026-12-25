@@ -106,6 +106,10 @@
   overflow: visible;
 }
 
+@media (min-width: 1440px) and (min-height: 800px) and (min-aspect-ratio: 8/5) {
+  .hero { --product-height: 71.4%; }
+}
+
 /* The layout box goes from the cabinet top to its lowest foot. */
 .product {
   position: absolute;
@@ -161,7 +165,7 @@
 }
 
 /* Crossfade two static blur levels rather than animating a filter. */
-.reflection img + img {
+.reflection picture + picture img {
   filter: blur(4.5px) brightness(1.25);
   mask-image: linear-gradient(black 65%, transparent 91%);
 }
@@ -264,12 +268,30 @@
 }
 
 @media (max-aspect-ratio: 1/1) {
-  .hero { --product-height: min(68%, 150vw); --floor: 19%; --base: 3svh; min-height: 540px; }
+  .hero {
+    --cabinet-top: max(14svh, 104px);
+    --base: max(3svh, 16px, env(safe-area-inset-bottom));
+    min-height: 540px;
+  }
+  /* Reserve the copy's actual height before sizing the cabinet. */
+  .hero main {
+    display: grid;
+    height: 100%;
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding-block: var(--cabinet-top) var(--base);
+    row-gap: clamp(24px, 3.6svh, 48px);
+  }
+  .product {
+    position: relative;
+    bottom: auto;
+    height: 100%;
+    justify-self: center;
+  }
   .landscape { inset-inline: -12%; }
   .landscape::after { background: linear-gradient(transparent 65%, #041421c9 100%); }
-  .lettering { top: max(13%, 102px); height: min(16vw, 11svh); }
-  .copy { left: 0; width: 100%; text-align: center; }
-  .copy h1 { font-size: min(7.4vw, 3.6svh); margin-bottom: 1.5svh; }
+  .lettering { top: var(--cabinet-top); height: min(16vw, 11svh); }
+  .copy { position: relative; inset: auto; text-align: center; }
+  .copy h1 { font-size: clamp(1.5rem, min(7.4vw, 3.6svh), 3rem); margin-bottom: max(12px, 1.8svh); }
   .cta { padding: .68em 1.25em; }
   .controls { bottom: 32%; right: 12px; flex-direction: column; gap: 8px; }
 }
@@ -278,17 +300,26 @@
   .landscape { inset-inline: -26%; }
 }
 
-@media (max-height: 700px) and (orientation: portrait) {
-  .hero { --base: 16px; --product-height: 59%; --floor: 24%; }
-  .lettering { top: 18%; height: 10svh; }
-  .copy h1 { font-size: 1.5rem; margin-bottom: 12px; }
-  .cta { min-height: 42px; padding: .6em 1em; }
-}
-
 @media (orientation: landscape) and (max-height: 600px) {
   .hero { --base: 5svh; --product-height: 65%; --floor: 13%; min-height: 320px; }
   .copy h1 { font-size: min(3.4vw, 5.5svh); margin-bottom: 12px; }
-  .cta { font-size: clamp(.72rem, 2.2vw, .9rem); min-height: 40px; }
+  .cta { font-size: clamp(.72rem, 2.2vw, .9rem); min-height: 44px; }
+}
+
+@media (width < 768px) and (orientation: portrait) {
+  .hero { --base: max(4.5svh, 24px, env(safe-area-inset-bottom) + 12px); }
+  /* The larger bottom inset and the shorter grid item together trim ~5%. */
+  .product { height: 97.3%; align-self: end; }
+  .lettering { inset-inline: 4%; }
+}
+
+@media (width < 768px) and (orientation: landscape) {
+  .hero { --base: max(6svh, env(safe-area-inset-bottom) + 12px); }
+  .product { height: calc(var(--product-height) * .95); }
+}
+
+@media (768px <= width <= 1024px) {
+  .cta { font-size: 1.125rem; padding: .75em 1.35em; }
 }
 
 .pause {
@@ -307,6 +338,10 @@
 
 .pause[aria-pressed=false] svg:last-child,
 .pause[aria-pressed=true] svg:first-child { display: none; }
+
+@media (max-aspect-ratio: 1/1) {
+  .pause { bottom: var(--base); right: 8px; }
+}
 
 @keyframes landscapeDrift {
   from { transform: scale(1.02); }
@@ -353,4 +388,107 @@
   .hero[data-motion] .glass > div {
     animation: glassSweep 3.2s ease-in-out var(--sweep-delay) 1 var(--play-state);
   }
+}
+
+.hero main { touch-action: pan-y pinch-zoom; }
+.hero main:focus-visible { outline-offset: -4px; }
+.hero [data-scene][aria-hidden=true] { visibility: hidden; }
+
+.stack { display: grid; }
+.stack > span { grid-area: 1 / 1; }
+.counter { white-space: pre; text-shadow: 0 1px 5px #041421; }
+.counter .stack { display: inline-grid; vertical-align: bottom; overflow: hidden; }
+.controls button { background: #04142126; }
+
+@media (orientation: landscape) {
+  .pause { bottom: calc(var(--base) + clamp(44px, 3.15vw, 72px) + 12px); right: var(--spacing-gutter); }
+}
+
+@media (orientation: portrait) {
+  .controls { font-size: .9rem; right: 3vw; bottom: 35%; gap: 12px; }
+  .controls button { background: #04142152; }
+}
+
+/* Align the opaque bounds of each PNG to the shared lift and parallax rig. */
+.cabinet {
+  position: absolute;
+  inset: 0 -25%;
+  margin-inline: auto;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 669 / 2009;
+}
+
+[data-theme=frozen] .cabinet { aspect-ratio: 694 / 2065; }
+[data-theme=cellar] .cabinet { aspect-ratio: 626 / 2081; }
+
+[data-theme=frozen] .imageBox {
+  left: calc(-25 / 694 * 100%);
+  top: calc(-26 / 2065 * 100%);
+  width: calc(743 / 694 * 100%);
+  height: calc(2116 / 2065 * 100%);
+}
+[data-theme=cellar] .imageBox {
+  left: calc(-59 / 626 * 100%);
+  top: calc(-18 / 2081 * 100%);
+  width: calc(743 / 626 * 100%);
+  height: calc(2115 / 2081 * 100%);
+}
+
+[data-theme=frozen] .reflection {
+  transform-origin: center calc(2091 / 2116 * 100%);
+  opacity: .38;
+}
+[data-theme=frozen] .shadow { opacity: .78; }
+[data-theme=frozen] .ambient {
+  background: linear-gradient(90deg, transparent, #deefff4d 16%, transparent 36% 64%, #bcdbff4d 84%, transparent);
+}
+.landscape [data-backdrop][data-theme=frozen] img { filter: brightness(.75) saturate(.9); }
+[data-theme=frozen] .aurora {
+  inset: 0;
+  rotate: none;
+  background: radial-gradient(ellipse at 50% 40%, #dcebff99, transparent 70%);
+}
+.snow {
+  position: absolute;
+  inset: -20%;
+  opacity: .54;
+  background:
+    radial-gradient(circle at 30% 20%, white .8px, transparent 1.8px) 0 0 / 121px 137px,
+    radial-gradient(circle at 70% 80%, #ffffffba 1px, transparent 2px) 0 0 / 183px 173px;
+}
+
+[data-theme=cellar] .reflection {
+  transform-origin: center calc(2099 / 2115 * 100%);
+  transform: scaleY(-.38);
+  opacity: .23;
+}
+[data-theme=cellar] .shadow { background: radial-gradient(ellipse closest-side, #130702, transparent); }
+[data-theme=cellar] .shadow::after { background: #0e0502; }
+[data-theme=cellar] .ambient {
+  background: linear-gradient(90deg, transparent, #ffae534d 15%, transparent 35% 65%, #ffbc704d 85%, transparent);
+}
+[data-theme=cellar] .aurora {
+  inset: 0;
+  rotate: none;
+  background: radial-gradient(ellipse at 48% 42%, #ef963e66, transparent 64%);
+}
+[data-theme=cellar] .mist {
+  background: radial-gradient(ellipse at 65% 50%, #ee974833, transparent 55%);
+}
+
+@keyframes showControls {
+  from { opacity: 0; }
+}
+
+@keyframes snowfall {
+  from { transform: translate(-2%, -8%); opacity: 0; }
+  20%, 80% { opacity: .55; }
+  to { transform: translate(3%, 10%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .controls { animation: showControls .35s ease-out; }
+  .hero[data-motion] .snow { animation: snowfall 12s linear infinite var(--play-state); }
+  .hero[data-motion] [data-scene][aria-hidden=true] * { animation-play-state: paused; }
 }

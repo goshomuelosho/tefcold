@@ -1,12 +1,24 @@
 # TEFCOLD Bulgaria development guidelines
 
+## Scope and efficiency
+
 - Read this file before every development task. Check [PROJECT_STATUS.md](./PROJECT_STATUS.md) for current scope and decisions.
-- Follow [DESIGN_DIRECTION.md](./DESIGN_DIRECTION.md) for visual and interaction work. Check [ASSETS.md](./ASSETS.md) before sourcing or exporting media.
-- Follow the architecture in [README.md](./README.md). Extend working components where practical and preserve their existing behaviour.
-- Use the existing stack first. Add a dependency only when it solves a concrete need that the project does not already cover.
+- Minimise context and token use. Read only relevant files and sections. Reuse completed investigations unless new evidence warrants another look.
+- Keep changes focused. Follow the architecture in [README.md](./README.md), extend working components where practical and preserve existing functionality. Avoid unrelated refactoring.
+- Use the existing stack. Install dependencies only when required to meet a need the project cannot already cover.
+
+## Design and performance
+
+- Preserve approved designs. Follow [DESIGN_DIRECTION.md](./DESIGN_DIRECTION.md) for visual and interaction work. Check [ASSETS.md](./ASSETS.md) before sourcing or exporting media.
 - Prioritise mobile performance and Core Web Vitals. Limit client JavaScript, reserve space for media and keep the main content quick to load and responsive to input.
 - Respect `prefers-reduced-motion`. Keep content and controls usable without animation. Prefer transforms and opacity, and clean up animation effects on unmount.
-- After each completed phase, update `PROJECT_STATUS.md` with the date, work completed, verification results, important decisions and upcoming tasks.
+
+## Verification and reporting
+
+- Prioritise correctness over speed. Never skip checks essential to the requested change.
+- Use targeted validation for minor changes. Reserve comprehensive builds and regression testing for significant changes and milestone commits. Open browser sessions and capture screenshots only when needed.
+- Avoid repeated documentation rewrites. After each completed phase, update `PROJECT_STATUS.md` with the date, work completed, verification results, important decisions and upcoming tasks.
+- Keep final responses concise, ideally under 100 words.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

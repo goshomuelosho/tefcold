@@ -1,10 +1,10 @@
 # TEFCOLD Bulgaria project status
 
-Last updated 24 December 2026
+Last updated 25 December 2026
 
 ## Current scope
 
-Phase 3 covers the design system, navigation and Arctic hero only.
+Phase 4 adds interactive business solutions below the existing hero carousel.
 Remaining sections, deployment, database connections and GitHub pushes
 remain on hold.
 
@@ -152,6 +152,67 @@ remain on hold.
   Each started once with no pre-entrance flash or hydration errors. Verified
   stalled decoding and script failure. Lint, types and production build passed.
 
+### Phase 3 · Responsive hero and motion audit · 25 December 2026
+
+- Preserved the desktop composition. Portrait layouts reserve room for the
+  Bulgarian heading and CTA before sizing the centred cabinet. The layout
+  uses the small viewport height and allows for the bottom safe area.
+- Increased mobile navigation targets to at least 44 × 44 CSS pixels.
+  Verified menu links, immediate reopening, Escape, focus return, language
+  switching, search, bag and dismissal when resizing to desktop.
+- The cabinet and both reflections share one responsive image request.
+  Combined hero image transfers fell from 775 KB to 469–532 KB in the
+  emulated mobile tests. Desktop retains the original WebP.
+- Captured Chromium production screenshots at 1920 × 1080, 1440 × 900,
+  1280 × 720, 1024 × 768, 768 × 1024, 430 × 932, 390 × 844, 375 × 812
+  and 360 × 800. No horizontal overflow, clipped cabinet, collisions or
+  layout shifts were observed. Also checked shorter viewports and rotation.
+- The opaque cabinet now reveals from bottom to top starting at 0.65 s
+  over 1.1 s. Verified one entrance and no flash across 14 production
+  loads covering cold, normal, hard and network-throttled refreshes.
+  Checked pause, touch parallax suppression, reduced motion, script and
+  decode fallbacks, and pointer listener cleanup in development.
+- Lint, type checking and production build passed. Mobile results are
+  based on Chromium emulation. Physical device checks remain pending.
+
+### Phase 3 · Final phone and tablet refinements · 25 December 2026
+
+- Below 768 px, moved BG / EN into the menu, exposed more of the lettering
+  and increased bottom spacing with a safe-area allowance. At 390 × 844,
+  cabinet height fell from 548 to 521 px and CTA clearance rose to 38 px.
+- At 768–1024 px, increased CTA padding and type size and spaced the navigation
+  controls. Desktop styles and the animation timeline remain unchanged.
+- Chromium checks passed at 360, 375, 390, 430, 767, 768, 921, 1024 and
+  1440 px wide, including language switching and 44 px touch targets.
+  Lint, type checks and production build passed. Physical safe-area testing
+  remains the next mobile check.
+
+### Phase 3 · Interactive hero carousel · 25 December 2026
+
+- Added Frozen Mountains and Wine Cellar alongside Arctic. Kept all four
+  original PNGs in the project root and exported WebPs to `public/images/hero/`
+  at quality 90 for backgrounds and 95 for products. Verified matching
+  dimensions and identical alpha channels.
+- Load additional scenes after the Arctic entrance and decode before switching.
+  One-second GSAP transitions coordinate the backdrop, product, heading and
+  counter. Navigation remains stationary. Slides loop manually without autoplay.
+- Chromium passed both directions across all slides at 1920 × 1080, 1440 × 900,
+  1024 × 768, 768 × 1024, 390 × 844 and 360 × 800. Checked rapid clicks,
+  keyboard, emulated swipes, BG/EN and reduced motion. Lint, type checks and
+  production build passed. Physical device checks remain pending.
+
+### Phase 4 · Business solutions · 25 December 2026
+
+- Added five bilingual environments and 14 category hotspots below the hero.
+  Preserved the root PNG files and exported five WebPs. Images load on demand.
+  The selector, crossfades and hotspot reveals respect reduced motion.
+- Verified all previews at 1440 × 900 and 390 × 844 in Chromium. Tested hover,
+  Escape, outside dismissal, mobile sheets, swiping, language changes and
+  reduced motion. Checked pastry hotspot positions after resizing across six
+  desktop, tablet and phone sizes. Lint, type checks and production build passed.
+- Keep previews informational until verified category routes are available.
+  Check the mobile interaction on physical devices before release.
+
 ## Important decisions
 
 - Use the [existing storefront](https://www.tefcoldbg.com/) to verify business
@@ -165,6 +226,7 @@ remain on hold.
 
 ## Upcoming tasks
 
+- Check browser bar transitions and safe areas on iOS Safari and Android Chrome.
 - Confirm official logo artwork, portrait landscape crop and remaining
   product cut-outs.
 - Review the reference storefront and document the catalogue structure,
