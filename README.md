@@ -1,7 +1,7 @@
 # TEFCOLD Bulgaria
 
 The storefront uses Next.js App Router, React, strict TypeScript and Tailwind CSS.
-The temporary homepage displays **TEFCOLD BG**. No database or environment
+The homepage features the Arctic hero and bilingual navigation. No database or environment
 variables are required.
 
 ## Run locally
@@ -45,7 +45,8 @@ To preview the production build locally, stop the development server and run
 | `src/types/` | Shared TypeScript types |
 | `src/data/products/` | Local product data |
 | `public/images/`, `public/videos/`, `public/fonts/` | Public assets served from the site root |
-| `design/references/` | Design material kept outside the public directory |
+| `public/models/` | Public model assets |
+| `design-references/` | Website, animation and inspiration references kept outside the public directory |
 
 The `@/*` alias resolves to `src/*`. For example, import `cn` from
 `@/lib/utils`. Keep interactive animation code in client components and
