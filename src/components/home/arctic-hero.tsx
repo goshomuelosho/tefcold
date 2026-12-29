@@ -140,7 +140,7 @@ export function ArcticHero() {
             ))}
           </h1>
           <div data-enter>
-            <a data-action className={styles.cta} href={catalogue}>
+            <a data-action className={styles.cta} href={catalogue(language)}>
               {action}<ArrowUpRight aria-hidden="true" />
             </a>
           </div>

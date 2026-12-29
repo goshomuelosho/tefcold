@@ -144,3 +144,21 @@
   .header button svg { width: 21px; }
   .brand { width: 25.5vw; }
 }
+
+.header[data-light] {
+  position: relative;
+  background: white;
+  border-bottom: 1px solid #dededb;
+  color: #141618;
+  text-shadow: none;
+  font-size: clamp(1rem, 1.2vw, 1.35rem);
+  padding-block: clamp(12px, 1.25vw, 24px);
+}
+.header[data-light] :is(.brand, button svg) { filter: none; }
+.header[data-light] .links a:first-child::after {
+  transform: scaleX(1);
+  background: #093be5;
+  height: 2px;
+}
+.header[data-light] > :is(.links, .actions) :is(a, button):hover,
+.header[data-light] > .brand:hover { color: #093be5; }

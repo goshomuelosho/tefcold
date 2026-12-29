@@ -1,10 +1,10 @@
 # TEFCOLD Bulgaria project status
 
-Last updated 25 December 2026
+Last updated 28 December 2026
 
 ## Current scope
 
-Phase 4 adds interactive business solutions below the existing hero carousel.
+Phase 5 adds an interactive architectural showroom above the local catalogue at `/products`.
 Remaining sections, deployment, database connections and GitHub pushes
 remain on hold.
 
@@ -213,6 +213,47 @@ remain on hold.
 - Keep previews informational until verified category routes are available.
   Check the mobile interaction on physical devices before release.
 
+### Phase 5 · Catalogue foundation · 27 December 2026
+
+- Connected homepage product links and search to a bilingual catalogue with
+  category navigation, sidebar and drawer filters, sorting, product details
+  and side-by-side comparison.
+- Recorded 18 models in six categories from [TEFCOLD BG](https://tefcoldbg.com/products)
+  with individual source links and optimized WebP photos. Prices are a static
+  snapshot in euro cents excluding VAT. No live inventory or checkout.
+- Lint, type checking and production build passed. Chromium confirmed 4/3/2
+  columns at 1440, 1190, 768, 390 and 360 px without page overflow. Tested
+  filters, sorting, details, comparison, English search and homepage links.
+
+### Phase 5 · Arctic catalogue redesign · 27 December 2026
+
+- Reused the homepage landscape and transparent navigation on `/products`.
+  Added pausable motion, swipeable photo categories, a live count, collapsible
+  desktop filters and animated product cards. Retained the mobile drawer.
+- Verified lint, types and production build. Chromium checks passed at 1440,
+  1190, 768, 390 and 360 px, including filtering, sorting, details, comparison,
+  English search and reduced motion. Next, check touch scrolling on devices.
+
+### Catalogue panorama · 27 December 2026
+
+- Preserved `panorama.png` and exported a full-resolution WebP for `/products`.
+  Centred the heading and framed the right glacier on narrow banners.
+- Chromium verified centred layout at 390, 768, 1440 and 1920 px, pointer
+  parallax and reduced motion. Next, check the crop on physical phones.
+
+### Catalogue showroom · 28 December 2026
+
+- Replaced the Arctic catalogue banner with three independently positioned
+  cabinets, bilingual categories, model callouts, swipe and seven-second
+  rotation. Preserved the 18 catalogue records and homepage.
+- Checked all three positions in Chromium at 1920×1080, 1440×900, 1024×1366
+  and 430×932. Fixed a transform offset on repeated selections. Verified
+  autoplay, hover pause, looping, rapid clicks, touch swipe, reduced-motion
+  controls, filters, sorting, details, comparison, English search and links.
+  Lint, type checks and production build passed.
+- Next, verify on physical touch devices and confirm catalogue records for
+  the three featured models before adding any product-specific links.
+
 ## Important decisions
 
 - Use the [existing storefront](https://www.tefcoldbg.com/) to verify business
@@ -229,6 +270,6 @@ remain on hold.
 - Check browser bar transitions and safe areas on iOS Safari and Android Chrome.
 - Confirm official logo artwork, portrait landscape crop and remaining
   product cut-outs.
-- Review the reference storefront and document the catalogue structure,
-  business information and shopping flows before building those features.
+- Confirm full catalogue coverage and a price refresh process before launch.
+- Review business information and shopping flows before building those features.
 - Replace temporary storefront destinations when local routes are available.

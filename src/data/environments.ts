@@ -3,6 +3,10 @@ type Copy = { bg: string; en: string };
 export type Hotspot = {
   x: number;
   y: number;
+  // Polygon vertices on the shared 836 × 470 image grid.
+  outline: [number, number][];
+  // For raised units, leave the feet planted while the cabinet scales.
+  base?: number;
   title: Copy;
   description: Copy;
 };
@@ -33,6 +37,7 @@ export const environments: Environment[] = [
     hotspots: [
       {
         x: 39, y: 54,
+        outline: [[255, 218], [427, 211], [427, 349], [393, 352], [225, 308], [225, 269], [229, 268], [231, 256], [235, 244], [242, 232], [249, 224]],
         title: { bg: "Хладилни витрини", en: "Refrigerated counters" },
         description: {
           bg: "Представете сирена, деликатеси и готови ястия на щанда за обслужване.",
@@ -41,6 +46,7 @@ export const environments: Environment[] = [
       },
       {
         x: 65, y: 48,
+        outline: [[428, 133], [663, 87], [663, 407], [428, 353]],
         title: { bg: "Мултидек витрини", en: "Multideck displays" },
         description: {
           bg: "Подредете охладените продукти на няколко нива за удобно самообслужване.",
@@ -49,6 +55,7 @@ export const environments: Environment[] = [
       },
       {
         x: 88, y: 52,
+        outline: [[664, 87], [836, 45], [836, 446], [664, 407]],
         title: { bg: "Хладилници за напитки", en: "Drinks coolers" },
         description: {
           bg: "Покажете целия избор от охладени напитки зад стъклени врати.",
@@ -66,7 +73,8 @@ export const environments: Environment[] = [
     },
     hotspots: [
       {
-        x: 38, y: 49,
+        x: 38, y: 49, base: 376,
+        outline: [[241, 110], [399, 110], [406, 120], [406, 372], [399, 376], [396, 376], [396, 389], [390, 389], [390, 376], [253, 376], [253, 389], [247, 389], [247, 376], [241, 376]],
         title: { bg: "Професионални фризери", en: "Commercial freezers" },
         description: {
           bg: "Разпределете замразените продукти по вид и по ред на използване в кухнята.",
@@ -74,7 +82,8 @@ export const environments: Environment[] = [
         },
       },
       {
-        x: 61, y: 68,
+        x: 61, y: 68, base: 377,
+        outline: [[413, 264], [612, 264], [612, 272], [611, 377], [606, 377], [606, 389], [600, 389], [600, 377], [426, 377], [426, 389], [420, 389], [420, 377], [415, 377], [415, 272], [413, 272]],
         title: { bg: "Хладилни маси", en: "Refrigerated prep counters" },
         description: {
           bg: "Комбинирайте работен плот с охладено пространство за съставките непосредствено под него.",
@@ -82,7 +91,8 @@ export const environments: Environment[] = [
         },
       },
       {
-        x: 86, y: 47,
+        x: 86, y: 47, base: 377,
+        outline: [[610, 108], [626, 93], [820, 93], [820, 377], [813, 377], [813, 389], [807, 389], [807, 377], [636, 377], [636, 389], [630, 389], [630, 377], [625, 377], [625, 264], [610, 264]],
         title: { bg: "Професионални хладилници", en: "Commercial refrigerators" },
         description: {
           bg: "Съхранявайте пресните продукти и заготовките на отделни рафтове близо до работната зона.",
@@ -101,6 +111,7 @@ export const environments: Environment[] = [
     hotspots: [
       {
         x: 43, y: 67,
+        outline: [[277, 250], [446, 250], [446, 401], [277, 391]],
         title: { bg: "Бар хладилници", en: "Back bar coolers" },
         description: {
           bg: "Подредете бутилките и кеновете под барплота за бърз достъп при обслужване.",
@@ -108,14 +119,19 @@ export const environments: Environment[] = [
         },
       },
       {
-        x: 65, y: 69,
+        x: 65, y: 69, base: 401,
+        outline: [[513, 259], [593, 259], [593, 401], [587, 401], [587, 408], [582, 408], [582, 401], [516, 397], [516, 405], [511, 405], [511, 397], [505, 397], [505, 301]],
         title: { bg: "Ледогенератори", en: "Ice makers" },
         description: {
           bg: "Осигурете лед за коктейли и студени напитки до мястото за приготвянето им.",
           en: "Make ice for cocktails and cold drinks next to the mixing station.",
         },
       },
-      { x: 88, y: 46, ...wineDisplay },
+      {
+        x: 88, y: 46,
+        outline: [[666, 45], [814, 27], [814, 423], [666, 414]],
+        ...wineDisplay,
+      },
     ],
   },
   {
@@ -128,13 +144,18 @@ export const environments: Environment[] = [
     hotspots: [
       {
         x: 53, y: 58,
+        outline: [[378, 179], [505, 176], [505, 381], [378, 375]],
         title: { bg: "Минибарове", en: "Minibars" },
         description: {
           bg: "Отделете компактно място в хотелската стая за напитки и леки закуски.",
           en: "Give guests a compact space for chilled drinks and snacks in their room.",
         },
       },
-      { x: 82, y: 59, ...wineDisplay },
+      {
+        x: 82, y: 59,
+        outline: [[625, 175], [755, 171], [755, 393], [625, 386]],
+        ...wineDisplay,
+      },
     ],
   },
   {
@@ -147,6 +168,7 @@ export const environments: Environment[] = [
     hotspots: [
       {
         x: 32, y: 57,
+        outline: [[157, 297], [161, 297], [168, 279], [179, 259], [193, 239], [211, 220], [369, 219], [369, 312], [354, 315], [354, 393], [158, 381]],
         title: { bg: "Витрини за сладолед", en: "Ice cream displays" },
         description: {
           bg: "Наредете вкусовете един до друг, за да могат клиентите да избират преди сервиране.",
@@ -155,6 +177,7 @@ export const environments: Environment[] = [
       },
       {
         x: 62, y: 57,
+        outline: [[370, 212], [688, 212], [688, 415], [354, 394], [354, 315], [370, 312]],
         title: { bg: "Сладкарски витрини", en: "Cake displays" },
         description: {
           bg: "Представете торти, пасти и индивидуални десерти на охладен щанд със стъклена витрина.",
@@ -163,6 +186,7 @@ export const environments: Environment[] = [
       },
       {
         x: 90, y: 43,
+        outline: [[689, 59], [826, 43], [836, 46], [836, 425], [689, 416]],
         title: { bg: "Вертикални витрини", en: "Upright displays" },
         description: {
           bg: "Използвайте височината на витрината, за да изложите повече десерти на малка площ.",

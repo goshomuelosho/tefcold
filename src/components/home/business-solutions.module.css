@@ -17,6 +17,7 @@
 
 .stage { touch-action: pan-y pinch-zoom; }
 .scene { background: #100c09; }
+.ambience { display: none; }
 .scene[data-incoming=true] { opacity: 0; }
 .photo { container-type: size; overflow: clip; }
 
@@ -31,7 +32,17 @@
   translate: -90% -50%;
 }
 .frame img { object-fit: cover; }
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: black;
+  z-index: 1;
+  opacity: 0;
+}
 .frame::after {
+  z-index: 4;
   content: "";
   position: absolute;
   width: 100cqw;
@@ -52,12 +63,16 @@
   pointer-events: none;
   text-shadow: 0 2px 16px #0e08056e;
 }
-.copy p:first-child {
+.copy > p:first-child {
   text-transform: uppercase;
   letter-spacing: .18em;
   font-size: clamp(.72rem, .85vw, 1rem);
   font-weight: 700;
 }
+/* Shared grid cell keeps the label still while old and new copy overlap. */
+.copyLayers { display: grid; }
+.details { grid-area: 1 / 1; min-width: 0; }
+.details[aria-hidden=true] { opacity: 0; }
 .copy h2 {
   margin: .24em 0 .28em;
   font: 400 min(5.65vw, 10svh, 8rem)/1.07 var(--serif);
@@ -71,84 +86,70 @@
   text-wrap: pretty;
 }
 
-.spot {
-  position: absolute;
-  z-index: 1;
-  translate: -50% -50%;
-}
-.plus {
-  display: grid;
-  place-items: center;
-  width: clamp(44px, 2.85vw, 56px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #140c0773;
-  box-shadow: inset 0 0 0 2px white, 0 1px 14px #0004;
-  color: white;
-}
-.plus svg { width: 62%; height: auto; stroke-width: 1.8; }
-.plus::before {
-  content: "";
+.appliance, .isolate, .isolate > div {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  border: 1px solid white;
-  opacity: 0;
+  width: 100%;
+  height: 100%;
 }
-.tooltip {
-  position: absolute;
-  width: max-content;
-  max-width: min(17vw, 240px);
-  text-align: center;
-  bottom: calc(100% + 13px);
-  left: 50%;
-  translate: -50% 0;
-  color: #20170f;
-  background: var(--paper);
-  padding: .65em 1em;
-  border-radius: 5px;
-  font-size: .92rem;
-  font-weight: 700;
-  opacity: 0;
+.appliance {
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  z-index: 5;
+  background: transparent;
+  border: none;
+}
+.isolate {
+  z-index: 2;
   pointer-events: none;
+  visibility: hidden;
+  filter: brightness(1) drop-shadow(0 0 0 transparent);
 }
-@media (max-aspect-ratio: 7/5) {
-  .spot:first-of-type .tooltip { left: 0; translate: 0; }
+.isolate > div { background-size: 100% 100%; }
+.region[data-active=true] .isolate { z-index: 3; }
+.frame:has(.region[data-active=true])::before { opacity: .25; }
+
+.details[data-product-copy=true] h2 {
+  font-size: min(3.65vw, 5.8svh, 5rem);
+  text-wrap: balance;
+  color: white;
 }
-.plus:focus-visible + .tooltip { opacity: 1; }
-@media (hover: hover) {
-  .plus:hover { color: #1b120b; background: white; }
-  .plus:hover + .tooltip { opacity: 1; }
+.details[data-product-copy=true] h2::after {
+  content: "";
+  display: block;
+  width: 1.15em;
+  height: 2px;
+  margin-top: .25em;
+  background: currentColor;
+  transform-origin: left;
 }
 
-.spot:has(.preview[open]) .tooltip { display: none; }
-.spot:has(.plus:is(:hover, :focus-visible)) { z-index: 2; }
-
-.preview {
-  position: fixed;
-  inset: clamp(130px, var(--anchor-y), 100dvh - 130px) auto auto var(--anchor-x);
-  translate: 0 -50%;
-  width: min(340px, 42vw);
-  margin: 0;
-  background: var(--paper);
-  color: #241a13;
-  border-radius: 10px;
-  box-shadow: 0 12px 48px #100a064a;
+/* Reserve the clear left aisle above the counters. The restaurant has a
+   full-height freezer where the other scenes have open wall space. */
+@media (min-width: 960px) and (aspect-ratio > 6/5) and (hover: hover) and (pointer: fine) {
+  .copy { top: 12%; bottom: auto; width: 39vw; }
+  .copy p:last-child { font-size: clamp(.9rem, min(1.24vw, 2svh), 1.45rem); }
+  /* Use the open strip above the restaurant cabinets for the full heading.
+     Keep longer descriptions within the clear space left of the freezer. */
+  [data-venue=restaurant] .copy { top: 3.5%; width: 62vw; }
+  [data-venue=restaurant] .copy h2 { margin-block: .12em .17em; }
+  [data-venue=restaurant] .copy p:last-child {
+    max-width: min(21vw, calc(83vw - 111svh));
+  }
+  @media (max-aspect-ratio: 3/2) {
+    [data-venue=restaurant] .copy p:last-child { max-width: 62vw; }
+    .copy { top: 7%; width: 35vw; }
+    .copy h2 { font-size: 5vw; }
+  }
 }
-.preview[data-side=left] { translate: -100% -50%; }
-.preview::backdrop { background: #0906052b; }
-.preview > div { padding: 26px; }
-.preview h3 { font: 400 1.65rem/1.1 var(--serif); padding-right: 22px; }
-.preview p { margin-top: 12px; line-height: 1.55; font-size: .94rem; }
-.preview button {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+@media (max-aspect-ratio: 6/5), (max-width: 959px) {
+  .details[data-product-copy=true] h2 { font-size: clamp(1.8rem, 4vw, 2.9rem); }
+}
+
+@keyframes revealAccent {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 .selector {
@@ -183,45 +184,94 @@
 .track button:focus-visible { outline-offset: -5px; }
 .error { position: absolute; bottom: 16%; left: var(--gutter); }
 
-@keyframes pulse {
-  0% { opacity: .7; scale: 1; }
-  75%, 100% { opacity: 0; scale: 1.48; }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .showroom[data-entered] .plus::before { animation: pulse 2.4s ease-out 2; }
-  .plus, .tooltip, .track button { transition: color .25s, background-color .25s, opacity .22s; }
+  .track button { transition: color .25s, background-color .25s, opacity .22s; }
   .line { transition: transform .7s cubic-bezier(.76, 0, .24, 1); }
 }
 
-/* Limit portrait cropping so even the pastry counter at x=32% stays in view. */
+/* Keep the copy above the interactive photo. The dark, defocused extension
+   uses the same scene so the portrait canvas stays full bleed. */
 @media (max-aspect-ratio: 6/5), (max-width: 959px) {
   .showroom {
-    --copy-space: clamp(220px, 28svh, 280px);
-    height: calc(var(--copy-space) + min(78vw, 68svh) + 90px);
-    min-height: 0;
+    --copy-space: clamp(232px, 36svh, 370px);
+    --footer: max(86px, 12svh, env(safe-area-inset-bottom) + 72px);
+    height: 100svh;
+    min-height: calc(var(--copy-space) + 260px + var(--footer));
   }
-  .copy { top: 0; bottom: auto; right: var(--gutter); height: var(--copy-space); display: grid; align-content: center; }
+  .scene { overflow: clip; }
+  .ambience {
+    display: block;
+    position: absolute;
+    inset: -4%;
+    background-position: 27% top;
+    background-size: auto 240%;
+    filter: blur(16px) brightness(.46);
+  }
+  .ambience::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, #100906ac, transparent 70%),
+                linear-gradient(0deg, #100906 5%, #100906ed 35%, transparent 66%);
+  }
+  .copy {
+    top: 0;
+    bottom: auto;
+    right: var(--gutter);
+    height: var(--copy-space);
+    display: grid;
+    align-content: center;
+    padding-top: min(6svh, 11vw);
+  }
   .copy h2 { font-size: clamp(2.4rem, 12vw, 4.7rem); }
-  .copy p:first-child { font-size: .68rem; }
-  .copy p:last-child { max-width: 32rem; font-size: .96rem; }
-  .photo { top: var(--copy-space); bottom: 90px; }
-  .frame::after { background: linear-gradient(#100c09, transparent 18% 80%, #100c09); }
-  .selector { bottom: 24px; inset-inline: 0; padding-inline: var(--gutter); }
-  .track { min-width: 44rem; }
-  .tooltip { max-width: 16vw; font-size: .8rem; }
-}
-@media (max-width: 767px) {
-  .tooltip { display: none; }
-  .preview, .preview[data-side=left] {
-    inset: auto 0 0;
-    width: 100%;
-    max-width: none;
-    translate: none;
-    border-radius: 18px 18px 0 0;
+  .details[data-product-copy=true] h2 { font-size: clamp(1.95rem, 8.6vw, 3.5rem); }
+  .copy > p:first-child { font-size: clamp(.68rem, 2.45vw, .83rem); }
+  .copy p:last-child { max-width: 32rem; font-size: clamp(.94rem, 4.1vw, 1.18rem); }
+  .photo {
+    --height: 75vw;
+    height: min(var(--height), 100% - var(--copy-space) - var(--footer));
+    top: calc((100% + var(--copy-space) - var(--footer)) / 2);
+    bottom: auto;
+    translate: 0 -50%;
+    mask-image: linear-gradient(transparent, black 15% 89%, transparent);
   }
-  .preview::backdrop { background: #09060588; }
-  .preview > div { padding: 30px 24px max(34px, env(safe-area-inset-bottom) + 18px); }
-  .preview h3 { padding-right: 32px; }
-  .preview button { top: 12px; right: 10px; }
+  [data-venue=restaurant] .photo { --height: 75vw; }
+  [data-venue=bar] .photo { --height: 79vw; }
+  [data-venue=hotel] .photo { --height: 91vw; }
+  [data-venue=pastry] .photo { --height: 67vw; }
+  .frame { left: 100%; translate: -100% -50%; }
+  .frame::after { background: none; }
+  .selector { bottom: max(24px, env(safe-area-inset-bottom)); inset-inline: 0; padding-inline: var(--gutter); }
+  .track { min-width: 44rem; }
+}
+
+.playback { display: none; }
+.progress { display: block; height: 100%; background: white; transform-origin: left; }
+@keyframes fillTrack {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .frame::before { transition: opacity .4s cubic-bezier(.165,.84,.44,1); }
+  .details[aria-hidden=false] h2::after { animation: revealAccent .4s cubic-bezier(.165,.84,.44,1); }
+  .selector { right: calc(var(--gutter) + 56px); }
+  .playback {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    bottom: calc(max(4.5svh, 28px) + 8px);
+    right: var(--gutter);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #ffffff70;
+    color: white;
+  }
+  .playback:is(:hover, :focus-visible) { background: #ffffff20; }
+  .line { background: #ffffff42; }
+  .progress { animation: fillTrack 7s linear both; }
+  @media (max-aspect-ratio: 6/5), (max-width: 959px) {
+    .selector { right: 64px; }
+    .playback { right: 10px; bottom: calc(max(24px, env(safe-area-inset-bottom)) + 6px); }
+  }
 }

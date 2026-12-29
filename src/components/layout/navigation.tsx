@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/ui/wordmark";
 import styles from "./navigation.module.css";
 
-export const catalogue = "https://www.tefcoldbg.com/products";
+export const catalogue = (language: Language) => language === "en" ? "/products?lang=en" : "/products";
 
 const labels = {
   bg: {
@@ -21,7 +21,8 @@ const labels = {
 
 export type Language = keyof typeof labels;
 
-export function Navigation({ language, onLanguage }: {
+export function Navigation({ language, onLanguage, light = false }: {
+  light?: boolean;
   language: Language;
   onLanguage: (language: Language) => void;
 }) {
@@ -48,7 +49,7 @@ export function Navigation({ language, onLanguage }: {
 
   const links = (
     <>
-      <a href={catalogue}>{t.products}</a>
+      <a href={catalogue(language)}>{t.products}</a>
       <a href="https://www.tefcoldbg.com/about">{t.about}</a>
       <a href="https://www.tefcoldbg.com/contact">{t.contact}</a>
     </>
@@ -65,7 +66,7 @@ export function Navigation({ language, onLanguage }: {
   );
 
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-light={light || undefined}>
       <Link href="/" aria-label="TEFCOLD" className={styles.brand} data-enter>
         <Wordmark /><sup>®</sup>
       </Link>
@@ -93,16 +94,17 @@ export function Navigation({ language, onLanguage }: {
             </>
           )}
           {panel === "search" && (
-            <form action={catalogue} className="flex border-b border-ice">
+            <form action="/products" className="flex border-b border-ice">
               <input name="search" type="search" required aria-label={t.query}
                 placeholder={t.query} className="min-w-0 flex-1 text-base" />
+              {language === "en" && <input type="hidden" name="lang" value="en" />}
               <button aria-label={t.search}><Search /></button>
             </form>
           )}
           {panel === "bag" && (
             <>
               <p>{t.empty}</p>
-              <a className="text-ice" href={catalogue}>{t.shop}</a>
+              <a className="text-ice" href={catalogue(language)}>{t.shop}</a>
             </>
           )}
         </div>
